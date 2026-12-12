@@ -40,7 +40,9 @@ vendoring `core.vani` copies of its dependencies instead — for a
 consumer whose own code already defines names colliding with
 `sha256_self_test`/`x25519_self_test`/`ed25519_self_test`/
 `chacha20_poly1305_self_test`/etc. (DhruvaOS's Pi 1 kernel is the
-motivating example). Pick whichever doesn't collide with your own code.
+motivating example). Pick whichever doesn't collide with your own code. `core.vani` also leaves
+`buf_read_byte`/`buf_write_byte` undeclared: supply them (or declare
+them `extern "C"`) yourself.
 
 ## Dependencies
 
@@ -176,3 +178,13 @@ repo (host-specific scratch, not portable), but reproducible the same
 way. Real, permanent verification is DhruvaOS's own Pi 1 kernel
 consuming this API directly, exercised by its live `tlsecho`/
 `httpecho`/`mqttecho` traffic under `test/phase4_milestone.py`.
+
+## Changelog
+
+- **0.2.0 (2026-12-12)** -- `src/core.vani` no longer declares
+  `buf_read_byte`/`buf_write_byte` (`extern "C"`): the consumer supplies
+  or declares them (DhruvaOS declares both itself, so it now vendors
+  `core.vani` unchanged). `src/lib.vani` still declares them.
+  `test/host_core_test.vani` defines the two helpers and runs directly
+  under `vanic run`.
+- **0.1.0** -- initial release.
