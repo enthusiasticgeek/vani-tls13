@@ -12,6 +12,8 @@ fn main() -> i64 {
   assert sha512_self_test() == 1;
   assert sha256_streaming_self_test() == 1;
   assert sha512_streaming_self_test() == 1;
-  print "crypto_hash: SHA-256 + SHA-512 self-tests PASS";
+  assert sha1_self_test() == 1;
+  assert sha1_streaming_self_test() == 1;
+  print "crypto_hash: SHA-256 + SHA-512 + SHA-1 self-tests PASS";
   return 0;
 }

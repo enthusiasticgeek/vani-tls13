@@ -60,6 +60,20 @@ fn main() -> i64 {
     si = si + 1;
   }
 
-  print "crypto_hash core: SHA-256 + SHA-512 streaming (no one-shot/self-test) PASS";
+  let ctx1: Sha1Ctx = sha1_init();
+  let ctx1b: Sha1Ctx = sha1_update(ref ctx1, mut ref chunk, 3);
+  let digest1: [u8; 20] = sha1_finalize(ref ctx1b);
+  let expected1: [u8; 20] = [
+    0xa9 as u8, 0x99 as u8, 0x3e as u8, 0x36 as u8, 0x47 as u8, 0x06 as u8, 0x81 as u8, 0x6a as u8,
+    0xba as u8, 0x3e as u8, 0x25 as u8, 0x71 as u8, 0x78 as u8, 0x50 as u8, 0xc2 as u8, 0x6c as u8,
+    0x9c as u8, 0xd0 as u8, 0xd8 as u8, 0x9d as u8
+  ];
+  let j1: i64 = 0;
+  while j1 < 20 {
+    assert digest1[j1] == expected1[j1];
+    j1 = j1 + 1;
+  }
+
+  print "crypto_hash core: SHA-256 + SHA-512 + SHA-1 streaming (no one-shot/self-test) PASS";
   return 0;
 }
